@@ -1,263 +1,1156 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B3F Prints and Mens Wear</title>
-<meta name="description" content="Explore custom prints, personalized gifts and men's wear at B3F.">
+<meta name="theme-color" content="#11110f">
+<title>B3F Prints & Mens Wear</title>
+<meta name="description" content="B3F Prints and Mens Wear - Custom prints, personalized gifts and fashion.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+ --black:#11110f;
+ --cream:#f3f0e9;
+ --white:#fffefa;
+ --gold:#b88b5a;
+ --grey:#77746d;
+ --line:rgba(0,0,0,.13);
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f8f8f6;color:#171717}
-header{background:#111;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span{color:#d5b98c}
-nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
-.hero{padding:75px 7%;background:#eae5dc;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
-.hero-text{max-width:550px}
-.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.1;margin-bottom:18px}
-.hero p{color:#555;line-height:1.8;margin-bottom:25px}
-.btn{display:inline-block;background:#111;color:white;padding:14px 23px;text-decoration:none;border-radius:4px}
-.hero img{width:min(100%,380px);height:280px;object-fit:cover;border-radius:8px}
-section{padding:55px 6%}
-.heading{text-align:center;margin-bottom:30px}
-.heading h2{font-size:30px;margin-bottom:9px}
-.heading p{color:#777;font-size:14px}
-.search{display:block;width:min(100%,420px);padding:14px;border:1px solid #ddd;border-radius:5px;margin:0 auto 25px;font-size:15px}
-.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:30px}
-.filters button{padding:10px 16px;border:1px solid #ddd;background:white;border-radius:30px;cursor:pointer}
-.filters button.active{background:#111;color:white}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.card{background:white;border:1px solid #eee;border-radius:7px;overflow:hidden}
-.card img{width:100%;height:220px;object-fit:cover;cursor:pointer;background:#eee}
-.info{padding:15px}
-.info h3{font-size:16px;margin-bottom:8px}
-.info p{font-size:13px;color:#777;line-height:1.5;min-height:38px}
-.price{font-weight:bold;margin:12px 0;font-size:17px}
-.actions{display:flex;gap:8px}
-.actions button,.actions a{flex:1;text-align:center;padding:10px 5px;border:0;text-decoration:none;font-size:12px;cursor:pointer;border-radius:3px}
-.view{background:#eee;color:#111}
-.enquire{background:#111;color:white}
-.about{background:#eeeae3;text-align:center}
-.about p{max-width:650px;margin:15px auto;color:#555;line-height:1.8}
-.contact{text-align:center}
-footer{background:#111;color:white;text-align:center;padding:30px 15px;line-height:2;font-size:13px}
-footer span{color:#d5b98c}
-.whatsapp{position:fixed;right:18px;bottom:20px;background:#25d366;color:white;padding:14px 19px;border-radius:40px;text-decoration:none;font-weight:bold;z-index:15}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:18px}
-.modal-box{background:white;width:min(100%,500px);padding:20px;border-radius:8px;max-height:90vh;overflow:auto}
-.modal-box img{width:100%;max-height:350px;object-fit:contain}
-.modal-box h2{margin:15px 0}
-.close{float:right;padding:8px 12px;border:0;cursor:pointer}
-.modal-box p{line-height:1.6;color:#555}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){
- header{padding:15px 4%}
- .logo{font-size:18px}
- nav a{font-size:12px;margin-left:9px}
- .hero{padding:50px 6%}
- .hero img{height:220px}
- section{padding:42px 4%}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
- .card img{height:155px}
+
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+
+body{
+ font-family:'DM Sans',sans-serif;
+ background:var(--cream);
+ color:var(--black);
+}
+
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+
+.topline{
+ background:var(--gold);
+ text-align:center;
+ padding:9px;
+ font-size:10px;
+ letter-spacing:2px;
+ font-weight:800;
+ text-transform:uppercase;
+}
+
+header{
+ height:82px;
+ padding:0 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:var(--cream);
+ position:sticky;
+ top:0;
+ z-index:20;
+ border-bottom:1px solid var(--line);
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.brand img{
+ width:55px;
+ height:55px;
+ object-fit:contain;
+}
+
+.brand strong{
+ font-family:Manrope,sans-serif;
+ font-size:16px;
+ letter-spacing:1px;
+}
+
+.brand small{
+ display:block;
+ color:var(--grey);
+ font-size:9px;
+ letter-spacing:2px;
+ margin-top:4px;
+}
+
+nav{
+ display:flex;
+ align-items:center;
+ gap:28px;
+}
+
+nav a{
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:1px;
+ text-transform:uppercase;
+}
+
+.nav-btn{
+ background:var(--black);
+ color:white;
+ padding:14px 19px;
+}
+
+.menu{
+ display:none;
+ background:none;
+ border:0;
+ font-size:25px;
+ cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+ min-height:650px;
+ background:var(--black);
+ color:white;
+ padding:65px 7%;
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ align-items:center;
+ gap:5%;
+ overflow:hidden;
+ position:relative;
+}
+
+.hero:before{
+ content:"B3F";
+ position:absolute;
+ right:-20px;
+ bottom:-120px;
+ font-size:480px;
+ font-weight:800;
+ color:rgba(255,255,255,.035);
+ pointer-events:none;
+}
+
+.eyebrow{
+ color:#c9a77f;
+ font-size:10px;
+ letter-spacing:3px;
+ text-transform:uppercase;
+ margin-bottom:28px;
+ font-weight:bold;
+}
+
+.hero h1{
+ font-family:Manrope,sans-serif;
+ font-size:clamp(50px,7vw,100px);
+ line-height:.94;
+ letter-spacing:-6px;
+ font-weight:800;
+}
+
+.hero h1 span{color:#c7a47b}
+
+.hero p{
+ max-width:420px;
+ color:#b9b7b0;
+ font-size:14px;
+ line-height:1.9;
+ margin:28px 0;
+}
+
+.primary{
+ display:inline-block;
+ background:var(--gold);
+ color:#17130f;
+ padding:17px 22px;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+ transition:.3s;
+}
+
+.primary:hover{
+ background:#d2b28e;
+ transform:translateY(-3px);
+}
+
+.hero-visual{
+ height:480px;
+ position:relative;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.hero-visual img{
+ width:82%;
+ height:88%;
+ object-fit:cover;
+ position:relative;
+ z-index:1;
+}
+
+.hero-frame{
+ position:absolute;
+ width:82%;
+ height:88%;
+ border:1px solid var(--gold);
+ transform:translate(20px,20px);
+}
+
+.hero-stamp{
+ position:absolute;
+ z-index:2;
+ left:0;
+ bottom:0;
+ background:var(--cream);
+ color:var(--black);
+ padding:17px;
+}
+
+.hero-stamp b{
+ display:block;
+ font-size:22px;
+}
+
+.hero-stamp small{
+ color:var(--grey);
+ font-size:10px;
+}
+
+/* MARQUEE */
+
+.marquee{
+ background:var(--gold);
+ overflow:hidden;
+ padding:16px 0;
+ white-space:nowrap;
+}
+
+.marquee div{
+ display:inline-block;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:3px;
+ animation:move 28s linear infinite;
+}
+
+.marquee span{padding:0 30px}
+
+@keyframes move{
+ to{transform:translateX(-50%)}
+}
+
+/* SECTIONS */
+
+.section{
+ padding:90px 7%;
+}
+
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:20px;
+ margin-bottom:40px;
+}
+
+.kicker{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:3px;
+ font-weight:800;
+ margin-bottom:14px;
+}
+
+.section h2{
+ font-family:Manrope,sans-serif;
+ font-size:clamp(35px,5vw,60px);
+ letter-spacing:-3px;
+ line-height:1;
+}
+
+.section-intro{
+ max-width:330px;
+ color:var(--grey);
+ font-size:13px;
+ line-height:1.8;
+}
+
+/* CATEGORIES */
+
+.category-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px;
+}
+
+.category{
+ height:280px;
+ position:relative;
+ overflow:hidden;
+ background:#222;
+ color:white;
+ display:flex;
+ align-items:end;
+ padding:22px;
+}
+
+.category img{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ opacity:.75;
+ transition:.5s;
+}
+
+.category:hover img{transform:scale(1.08)}
+
+.category:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(transparent,rgba(0,0,0,.85));
+}
+
+.category-info{
+ position:relative;
+ z-index:2;
+}
+
+.category-info small{
+ color:#d9b78f;
+ font-size:9px;
+ letter-spacing:2px;
+}
+
+.category-info h3{
+ font-family:Manrope,sans-serif;
+ font-size:21px;
+ margin:8px 0;
+}
+
+.category-info span{
+ font-size:10px;
+ text-transform:uppercase;
+}
+
+/* PRODUCTS */
+
+.collection{background:var(--white)}
+
+.tools{
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:15px;
+ margin-bottom:30px;
+}
+
+.search{
+ width:min(100%,320px);
+ padding:14px;
+ border:1px solid var(--line);
+ background:transparent;
+ outline:none;
+}
+
+.filters{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+
+.filters button{
+ padding:10px 15px;
+ border:1px solid var(--line);
+ background:transparent;
+ font-size:10px;
+ cursor:pointer;
+ text-transform:uppercase;
+}
+
+.filters button.active,
+.filters button:hover{
+ background:var(--black);
+ color:white;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:18px;
+}
+
+.card{
+ background:#f7f5f0;
+ overflow:hidden;
+}
+
+.card-image{
+ height:260px;
+ background:#e9e6df;
+ position:relative;
+ cursor:pointer;
+ overflow:hidden;
+}
+
+.card-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.5s;
+}
+
+.card:hover .card-image img{
+ transform:scale(1.05);
+}
+
+.card-index{
+ position:absolute;
+ top:12px;
+ left:12px;
+ background:var(--cream);
+ padding:7px;
+ font-size:9px;
+ z-index:2;
+}
+
+.info{padding:16px}
+
+.info h3{
+ font-family:Manrope,sans-serif;
+ font-size:15px;
+ margin-bottom:8px;
+}
+
+.info p{
+ font-size:11px;
+ color:var(--grey);
+ line-height:1.6;
+ min-height:35px;
+}
+
+.product-bottom{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:15px;
+}
+
+.price{font-size:14px;font-weight:800}
+
+.actions{display:flex;gap:5px}
+
+.actions button,
+.actions a{
+ padding:10px;
+ font-size:9px;
+ border:0;
+ cursor:pointer;
+ font-weight:800;
+}
+
+.view{background:#e7e3db;color:var(--black)}
+.enquire{background:var(--black);color:white}
+
+/* ABOUT */
+
+.about{
+ background:#e9e4da;
+ display:grid;
+ grid-template-columns:.8fr 1.2fr;
+ gap:8%;
+ align-items:center;
+}
+
+.about-mark{
+ font-family:Manrope,sans-serif;
+ font-size:clamp(100px,18vw,220px);
+ font-weight:800;
+ letter-spacing:-15px;
+ color:rgba(0,0,0,.12);
+}
+
+.about p{
+ max-width:570px;
+ color:#666158;
+ font-size:13px;
+ line-height:1.9;
+ margin:22px 0;
+}
+
+/* CONTACT */
+
+.contact{
+ background:var(--black);
+ color:white;
+ text-align:center;
+ padding:90px 7%;
+}
+
+.contact h2{
+ font-family:Manrope,sans-serif;
+ font-size:clamp(40px,7vw,80px);
+ line-height:1;
+ letter-spacing:-5px;
+}
+
+.contact p{
+ color:#aaa;
+ margin:22px 0 28px;
+ font-size:13px;
+}
+
+/* FOOTER */
+
+footer{
+ background:#090908;
+ color:white;
+ padding:35px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:20px;
+}
+
+.footer-brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.footer-brand img{
+ width:45px;
+ height:45px;
+ object-fit:contain;
+}
+
+.footer-brand small{
+ display:block;
+ color:#888;
+ font-size:9px;
+ margin-top:5px;
+ letter-spacing:1px;
+}
+
+footer p{
+ color:#888;
+ font-size:11px;
+ line-height:2;
+}
+
+.whatsapp{
+ position:fixed;
+ right:20px;
+ bottom:20px;
+ z-index:25;
+ background:#25d366;
+ color:#071b0d;
+ padding:14px 18px;
+ font-size:10px;
+ font-weight:900;
+}
+
+/* MODAL */
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000d;
+ z-index:50;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+
+.modal-box{
+ background:white;
+ width:min(100%,520px);
+ padding:20px;
+ max-height:90vh;
+ overflow:auto;
+}
+
+.close{
+ float:right;
+ padding:10px;
+ background:black;
+ color:white;
+ border:0;
+ cursor:pointer;
+}
+
+.modal-box img{
+ clear:both;
+ width:100%;
+ height:300px;
+ object-fit:contain;
+ margin-top:15px;
+}
+
+.modal-box h2{margin:18px 0 10px}
+.modal-box p{color:#777;line-height:1.7;font-size:13px}
+.modal-box .price{margin:15px 0}
+
+/* MOBILE */
+
+@media(max-width:950px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .category-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:650px){
+
+ header{height:70px;padding:0 5%}
+
+ .brand img{width:45px;height:45px}
+ .brand strong{font-size:13px}
+
+ nav{
+  display:none;
+  position:absolute;
+  top:70px;
+  left:0;
+  right:0;
+  background:var(--cream);
+  padding:25px;
+  flex-direction:column;
+  align-items:flex-start;
+ }
+
+ nav.open{display:flex}
+
+ .nav-btn{display:none}
+ .menu{display:block}
+
+ .hero{
+  grid-template-columns:1fr;
+  padding:55px 6%;
+ }
+
+ .hero h1{
+  font-size:clamp(50px,14vw,75px);
+  letter-spacing:-4px;
+ }
+
+ .hero-visual{height:300px}
+
+ .section{padding:65px 5%}
+
+ .section-head{
+  display:block;
+ }
+
+ .section-intro{margin-top:15px}
+
+ .category-grid{
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+ }
+
+ .category{height:205px;padding:13px}
+ .category-info h3{font-size:16px}
+
+ .tools{display:block}
+ .search{width:100%;margin-bottom:15px}
+
+ .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+ }
+
+ .card-image{height:170px}
  .info{padding:10px}
- .info h3{font-size:14px}
- .info p{font-size:12px}
- .actions{flex-direction:column}
+ .info h3{font-size:13px}
+ .info p{font-size:10px;min-height:45px}
+
+ .product-bottom{
+  display:block;
+ }
+
+ .actions{margin-top:10px}
+ .actions button,.actions a{
+  flex:1;
+  text-align:center;
+ }
+
+ .about{
+  grid-template-columns:1fr;
+  gap:20px;
+ }
+
+ .about-mark{font-size:110px}
+
+ .contact{padding:70px 5%}
+
+ .contact h2{letter-spacing:-3px}
+
+ footer{
+  display:block;
+  padding:30px 6%;
+ }
+
+ footer p{margin-top:18px}
+
+}
+
+@media(max-width:360px){
+ .grid{grid-template-columns:1fr}
+ .card-image{height:230px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">B3F <span>PRINTS</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#products">Products</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<div class="hero" id="home">
-  <div class="hero-text">
-    <h1>Prints, Fashion & Personalized Gifts.</h1>
-    <p>Discover beautiful photo prints, customized gifts, creative printing and men's fashion at B3F.</p>
-    <a href="#products" class="btn">EXPLORE COLLECTION →</a>
-  </div>
-  <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800" alt="Personalized gifts">
+<div class="topline">
+A little more personal. A lot more memorable. • B3F
 </div>
 
-<section id="products">
-  <div class="heading">
-    <h2>OUR COLLECTION</h2>
-    <p>Explore our products and discover something special.</p>
-  </div>
+<header>
 
-  <input id="search" class="search" placeholder="Search products..." oninput="displayProducts()">
+<a href="#home" class="brand">
+<img src="images/logo.png" alt="B3F Logo">
+<div>
+<strong>B3F PRINTS</strong>
+<small>AND MENS WEAR</small>
+</div>
+</a>
 
-  <div class="filters" id="filters"></div>
-  <div class="grid" id="productGrid"></div>
+<nav id="nav">
+<a href="#home">Home</a>
+<a href="#categories">Collections</a>
+<a href="#products">Products</a>
+<a href="#about">Our Story</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<a class="nav-btn" href="https://wa.me/917672080881">LET'S TALK ↗</a>
+
+<button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+<div>
+
+<div class="eyebrow">
+PRINT STUDIO · PERSONAL STYLE · GOOD GIFTS
+</div>
+
+<h1>
+MAKE IT<br>
+<span>PERSONAL.</span>
+</h1>
+
+<p>
+From the moments you want to keep to the style you want to wear.
+Discover custom prints, thoughtful gifts and menswear made to stand out.
+</p>
+
+<a href="#products" class="primary">
+EXPLORE COLLECTION ↗
+</a>
+
+</div>
+
+<div class="hero-visual">
+
+<div class="hero-frame"></div>
+
+<img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1000" alt="Personalized gifts">
+
+<div class="hero-stamp">
+<b>Made for you.</b>
+<small>Small details. Big memories.</small>
+</div>
+
+</div>
+
 </section>
 
-<section class="about">
-  <div class="heading">
-    <h2>ABOUT B3F</h2>
-    <p>Creativity meets quality.</p>
-  </div>
-  <p>From memorable photo prints and personalized gifts to custom printing and men's wear, we bring your ideas to life.</p>
+<div class="marquee">
+<div>
+<span>PRINT YOUR MOMENTS ✳</span>
+<span>GIFT WITH MEANING ✳</span>
+<span>WEAR YOUR STYLE ✳</span>
+<span>MADE PERSONAL ✳</span>
+<span>PRINT YOUR MOMENTS ✳</span>
+<span>GIFT WITH MEANING ✳</span>
+<span>WEAR YOUR STYLE ✳</span>
+<span>MADE PERSONAL ✳</span>
+</div>
+</div>
+
+<section class="section" id="categories">
+
+<div class="section-head">
+<div>
+<div class="kicker">01 / EXPLORE B3F</div>
+<h2>MORE THAN<br>JUST A PRINT.</h2>
+</div>
+
+<p class="section-intro">
+A collection of things made to keep, share and wear.
+Find your kind of personal touch.
+</p>
+</div>
+
+<div class="category-grid">
+
+<a class="category" href="#products" onclick="setCategoryFromTile('Photo Prints')">
+<img src="images/photo-prints.png" alt="Photo Prints">
+<div class="category-info">
+<small>KEEP THE MOMENT</small>
+<h3>Photo Prints</h3>
+<span>Explore ↗</span>
+</div>
+</a>
+
+<a class="category" href="#products" onclick="setCategoryFromTile('Personalized Gifts')">
+<img src="images/fridge-magnet.png" alt="Personalized Gifts">
+<div class="category-info">
+<small>MADE MEANINGFUL</small>
+<h3>Personalized Gifts</h3>
+<span>Explore ↗</span>
+</div>
+</a>
+
+<a class="category" href="#products" onclick="setCategoryFromTile('T-Shirt Printing')">
+<img src="images/tshirt.jpg" alt="Custom Printing">
+<div class="category-info">
+<small>WEAR YOUR IDEA</small>
+<h3>Custom Printing</h3>
+<span>Explore ↗</span>
+</div>
+</a>
+
+<a class="category" href="#products" onclick="setCategoryFromTile('Mens Wear')">
+<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700" alt="Mens Wear">
+<div class="category-info">
+<small>EVERYDAY EXPRESSION</small>
+<h3>Mens Wear</h3>
+<span>Explore ↗</span>
+</div>
+</a>
+
+</div>
+</section>
+
+<section class="section collection" id="products">
+
+<div class="section-head">
+<div>
+<div class="kicker">02 / THE B3F EDIT</div>
+<h2>FIND YOUR<br>NEXT FAVOURITE.</h2>
+</div>
+
+<p class="section-intro">
+Browse the collection. Have something in mind?
+Send us a message and let's make it happen.
+</p>
+</div>
+
+<div class="tools">
+
+<input id="search" class="search" placeholder="Search the collection..." oninput="displayProducts()">
+
+<div class="filters" id="filters"></div>
+
+</div>
+
+<div class="grid" id="productGrid"></div>
+
+</section>
+
+<section class="section about" id="about">
+
+<div class="about-mark">B3F.</div>
+
+<div>
+<div class="kicker">03 / A LITTLE ABOUT US</div>
+
+<h2>YOUR IDEA.<br>OUR CREATIVE TOUCH.</h2>
+
+<p>
+B3F brings together creative printing, personalized gifts and menswear.
+Whether it's a photo worth keeping, a gift made for someone special
+or a style that feels like you, we're here to make it personal.
+</p>
+
+<strong>B3F PRINTS AND MENS WEAR — MADE PERSONAL.</strong>
+</div>
+
 </section>
 
 <section class="contact" id="contact">
-  <div class="heading">
-    <h2>CONTACT US</h2>
-    <p>Have a question? Chat with us directly on WhatsApp.</p>
-  </div>
-  <a class="btn" href="https://wa.me/917672080881" target="_blank">CHAT ON WHATSAPP</a>
+
+<div class="kicker">04 / START A CONVERSATION</div>
+
+<h2>GOT AN IDEA?<br>LET'S MAKE IT.</h2>
+
+<p>
+Ask about a product, request a custom design or discuss a bulk order.
+</p>
+
+<a class="primary" href="https://wa.me/917672080881?text=Hi%20B3F!%20I%20would%20like%20to%20know%20more." target="_blank">
+CHAT WITH B3F ON WHATSAPP ↗
+</a>
+
 </section>
 
+</main>
+
 <footer>
-  <h2>B3F <span>PRINTS AND MENS WEAR</span></h2>
-  <p>Prints | Fashion | Personalized Gifts</p>
-  <p>WhatsApp: +91 7672080881</p>
-  <p>© 2026 B3F. All Rights Reserved.</p>
+
+<div class="footer-brand">
+<img src="images/logo.png" alt="B3F Logo">
+<div>
+<strong>B3F PRINTS AND MENS WEAR</strong>
+<small>PRINTS · FASHION · PERSONALIZED GIFTS</small>
+</div>
+</div>
+
+<p>
+WhatsApp: +91 7672080881<br>
+© <span id="year"></span> B3F. All Rights Reserved.
+</p>
+
 </footer>
 
-<a class="whatsapp" href="https://wa.me/917672080881" target="_blank">WhatsApp</a>
+<a class="whatsapp" href="https://wa.me/917672080881" target="_blank">
+WHATSAPP ↗
+</a>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal()">✕ Close</button>
-    <img id="modalImage" alt="Product">
-    <h2 id="modalName"></h2>
-    <p id="modalDescription"></p>
-    <div class="price" id="modalPrice"></div>
-    <a id="modalLink" class="btn" target="_blank">ENQUIRE ON WHATSAPP</a>
-  </div>
+
+<div class="modal-box">
+
+<button class="close" onclick="closeModal()">✕ CLOSE</button>
+
+<img id="modalImage" alt="Product">
+
+<h2 id="modalName"></h2>
+
+<p id="modalDescription"></p>
+
+<div class="price" id="modalPrice"></div>
+
+<a id="modalLink" class="primary" target="_blank">
+ENQUIRE ON WHATSAPP ↗
+</a>
+
+</div>
 </div>
 
 <script>
 
-// =================================================
-// B3F PRODUCT LIST
-// ADD / EDIT / REMOVE YOUR PRODUCTS HERE
-// =================================================
+// ====================================
+// B3F PRODUCTS
+// ADD OR EDIT PRODUCTS HERE
+// ====================================
 
 const PRODUCTS = [
 
-  {
-    name: "Premium Photo Prints",
-    category: "Photo Prints",
-    price: "₹99",
-    description: "10 beautiful 4×6 inch photo prints.",
-    image: "images/photo-prints.png"
-  },
+{
+ name:"Premium Photo Prints",
+ category:"Photo Prints",
+ price:"₹99",
+ description:"10 beautiful 4×6 inch photo prints.",
+ image:"images/photo-prints.png"
+},
 
-  {
-    name: "Photo Fridge Magnets",
-    category: "Personalized Gifts",
-    price: "Contact for price",
-    description: "Turn your favourite photos into fridge magnets.",
-    image: "images/fridge-magnet.png"
-  },
+{
+ name:"Photo Fridge Magnets",
+ category:"Personalized Gifts",
+ price:"Contact for price",
+ description:"Turn your favourite photos into fridge magnets.",
+ image:"images/fridge-magnet.png"
+},
 
-  {
-    name: "Customized Chocolate Wrappers",
-    category: "Personalized Gifts",
-    price: "Contact for price",
-    description: "Customized wrappers for birthdays and celebrations.",
-    image: "images/chocolate-wrapper.jpg"
-  },
+{
+ name:"Customized Chocolate Wrappers",
+ category:"Personalized Gifts",
+ price:"Contact for price",
+ description:"Customized wrappers for birthdays and celebrations.",
+ image:"images/chocolate-wrapper.jpg"
+},
 
-  {
-    name: "Custom T-Shirt Printing",
-    category: "T-Shirt Printing",
-    price: "Contact for price",
-    description: "Custom printed T-shirts for individuals and bulk orders.",
-    image: "images/tshirt.jpg"
-  }
+{
+ name:"Custom T-Shirt Printing",
+ category:"T-Shirt Printing",
+ price:"Contact for price",
+ description:"Custom printed T-shirts for individuals and bulk orders.",
+ image:"images/tshirt.jpg"
+}
 
 ];
 
-// =================================================
-// WEBSITE FUNCTIONS - NO NEED TO EDIT BELOW
-// =================================================
+let selectedCategory="All";
 
-let selectedCategory = "All";
+const WA_NUMBER="917672080881";
 
 function getCategories(){
-  return ["All", ...new Set(PRODUCTS.map(p => p.category))];
+ return ["All",...new Set(PRODUCTS.map(p=>p.category))];
 }
 
 function whatsappLink(product){
-  const message = `Hi B3F! I am interested in ${product.name}. Please share more details.`;
-  return "https://wa.me/917672080881?text=" + encodeURIComponent(message);
+ const message=`Hi B3F! I am interested in ${product.name}. Please share more details.`;
+ return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 function displayFilters(){
-  document.getElementById("filters").innerHTML =
-    getCategories().map(category => `
-      <button class="${selectedCategory===category?'active':''}"
-      onclick="changeCategory('${category.replace(/'/g,"\\'")}')">
-      ${category}
-      </button>
-    `).join("");
+
+ document.getElementById("filters").innerHTML=
+ getCategories().map(category=>`
+ <button class="${selectedCategory===category?'active':''}"
+ onclick="changeCategory(${JSON.stringify(category)})">
+ ${category}
+ </button>
+ `).join("");
+
 }
 
 function changeCategory(category){
-  selectedCategory = category;
-  displayFilters();
-  displayProducts();
+ selectedCategory=category;
+ displayFilters();
+ displayProducts();
+}
+
+function setCategoryFromTile(category){
+
+ if(!PRODUCTS.some(p=>p.category===category)){
+  selectedCategory="All";
+ }else{
+  selectedCategory=category;
+ }
+
+ displayFilters();
+ displayProducts();
+
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
 }
 
 function displayProducts(){
-  const search = document.getElementById("search").value.toLowerCase();
 
-  const filtered = PRODUCTS.map((p,index)=>({...p,index})).filter(p =>
-    (selectedCategory === "All" || p.category === selectedCategory) &&
-    (p.name.toLowerCase().includes(search) ||
-     p.description.toLowerCase().includes(search) ||
-     p.category.toLowerCase().includes(search))
-  );
+ const search=document.getElementById("search").value.toLowerCase();
 
-  document.getElementById("productGrid").innerHTML = filtered.length
-    ? filtered.map(p => `
-      <div class="card">
-        <img src="${p.image}" alt="${p.name}" onclick="showProduct(${p.index})"
-             onerror="this.style.opacity='.25'">
-        <div class="info">
-          <h3>${p.name}</h3>
-          <p>${p.description}</p>
-          <div class="price">${p.price}</div>
-          <div class="actions">
-            <button class="view" onclick="showProduct(${p.index})">View Details</button>
-            <a class="enquire" href="${whatsappLink(p)}" target="_blank">Enquire</a>
-          </div>
-        </div>
-      </div>
-    `).join("")
-    : "<p>No products found.</p>";
+ const filtered=PRODUCTS.map((p,index)=>({...p,index})).filter(p=>
+ (selectedCategory==="All"||p.category===selectedCategory)&&
+ [p.name,p.description,p.category].some(v=>v.toLowerCase().includes(search))
+ );
+
+ document.getElementById("productGrid").innerHTML=filtered.length
+ ?filtered.map(p=>`
+
+ <div class="card">
+
+ <div class="card-image" onclick="showProduct(${p.index})">
+
+ <span class="card-index">
+ B3F / ${String(p.index+1).padStart(2,"0")}
+ </span>
+
+ <img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy"
+ onerror="this.style.opacity='.2'">
+
+ </div>
+
+ <div class="info">
+
+ <h3>${escapeHTML(p.name)}</h3>
+
+ <p>${escapeHTML(p.description)}</p>
+
+ <div class="product-bottom">
+
+ <div class="price">${escapeHTML(p.price)}</div>
+
+ <div class="actions">
+
+ <button class="view" onclick="showProduct(${p.index})">
+ DETAILS
+ </button>
+
+ <a class="enquire" href="${whatsappLink(p)}" target="_blank">
+ ENQUIRE ↗
+ </a>
+
+ </div>
+
+ </div>
+
+ </div>
+ </div>
+
+ `).join("")
+ :'<p style="grid-column:1/-1;text-align:center;padding:40px">No products found.</p>';
+
 }
 
 function showProduct(index){
-  const p = PRODUCTS[index];
-  document.getElementById("modalImage").src = p.image;
-  document.getElementById("modalName").textContent = p.name;
-  document.getElementById("modalDescription").textContent = p.description;
-  document.getElementById("modalPrice").textContent = p.price;
-  document.getElementById("modalLink").href = whatsappLink(p);
-  document.getElementById("modal").style.display = "flex";
+
+ const p=PRODUCTS[index];
+ if(!p)return;
+
+ document.getElementById("modalImage").src=p.image;
+ document.getElementById("modalName").textContent=p.name;
+ document.getElementById("modalDescription").textContent=p.description;
+ document.getElementById("modalPrice").textContent=p.price;
+ document.getElementById("modalLink").href=whatsappLink(p);
+
+ document.getElementById("modal").style.display="flex";
+ document.body.style.overflow="hidden";
+
 }
 
 function closeModal(){
-  document.getElementById("modal").style.display = "none";
+
+ document.getElementById("modal").style.display="none";
+ document.body.style.overflow="";
+
 }
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeModal();
+});
+
+document.querySelectorAll("#nav a").forEach(a=>{
+ a.addEventListener("click",()=>{
+  document.getElementById("nav").classList.remove("open");
+ });
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
 
 displayFilters();
 displayProducts();
 
 </script>
+
 </body>
 </html>
