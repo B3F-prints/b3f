@@ -710,6 +710,104 @@ footer p{
  .grid{grid-template-columns:1fr}
  .card-image{height:230px}
 }
+ 
+/* =====================================
+   B3F IMAGE FIT FIX
+   ===================================== */
+
+/* HERO IMAGE */
+.hero-visual img {
+    width: 82%;
+    height: 88%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* PRODUCT IMAGE BOX */
+.card-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* PRODUCT IMAGE - SHOW FULL IMAGE */
+.card-image img {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    transition: transform .3s ease;
+}
+
+.card:hover .card-image img {
+    transform: scale(1.02);
+}
+
+/* PRODUCT DETAILS IMAGE */
+.modal-box img {
+    width: 100%;
+    height: auto;
+    max-height: 55vh;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+    background: #f7f5f0;
+    display: block;
+    margin-top: 15px;
+}
+
+/* CATEGORY IMAGES */
+.category img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* LOGO IMAGE */
+.brand img,
+.footer-brand img {
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+}
+
+/* MOBILE IMAGE SIZING */
+@media(max-width:650px) {
+
+    .hero-visual {
+        height: 300px;
+        width: 100%;
+    }
+
+    .hero-visual img {
+        width: 85%;
+        height: 90%;
+        object-fit: contain;
+    }
+
+    .card-image {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .card-image img {
+        padding: 6px;
+        object-fit: contain;
+    }
+
+    .modal-box img {
+        max-height: 45vh;
+    }
+}
+ 
 </style>
 </head>
 
