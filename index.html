@@ -510,6 +510,66 @@ footer p {
     box-shadow: 0 5px 25px #0008;
 }
 
+/* IMAGE ZOOM BUTTON */
+.product-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.zoom-btn {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: rgba(0,0,0,0.85);
+    color: #c9ff38;
+    border: 1px solid #c9ff38;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.zoom-btn:hover {
+    background: #c9ff38;
+    color: #000;
+}
+
+/* FULL SCREEN IMAGE VIEWER */
+.image-zoom {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.96);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.image-zoom.active {
+    display: flex;
+}
+
+.image-zoom img {
+    max-width: 95%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.zoom-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 38px;
+    cursor: pointer;
+}
+    
 /* MOBILE */
 
 @media(max-width: 750px) {
@@ -687,7 +747,11 @@ footer p {
         <article class="product" data-search="chocolate wrapper customized birthday gift celebration five star dairy milk chocolates personalized">
 
             <div class="product-image">
-                <img src="images/choclate-wrapper.jpg" alt="Customized Chocolate Wrappers">
+    <img src="images/tshirt.jpg" alt="Custom T-Shirt Printing">
+
+    <button class="zoom-btn" onclick="zoomImage(this)">
+        ⤢ ZOOM
+    </button>
             </div>
 
             <div class="product-content">
@@ -737,8 +801,12 @@ footer p {
         <article class="product" data-search="photo fridge magnet personalized refrigerator memory polaroid photo gift picture">
 
             <div class="product-image">
-                <img src="images/fridge-magnet.jpg" alt="Photo Fridge Magnets">
-            </div>
+    <img src="images/tshirt.jpg" alt="Custom T-Shirt Printing">
+
+    <button class="zoom-btn" onclick="zoomImage(this)">
+        ⤢ ZOOM
+    </button>
+</div>
 
             <div class="product-content">
 
@@ -786,8 +854,12 @@ footer p {
         <article class="product" data-search="photo prints photographs polaroid pictures glossy print memories collage photo printing">
 
             <div class="product-image">
-                <img src="images/photo-prints.png" alt="Customized Photo Prints">
-            </div>
+    <img src="images/tshirt.jpg" alt="Custom T-Shirt Printing">
+
+    <button class="zoom-btn" onclick="zoomImage(this)">
+        ⤢ ZOOM
+    </button>
+</div>
 
             <div class="product-content">
 
@@ -836,8 +908,12 @@ footer p {
         <article class="product" data-search="custom tshirt printing t shirt print personalized design clothing cotton logo bulk printing">
 
             <div class="product-image">
-                <img src="images/tshirt.jpg" alt="Custom T-Shirt Printing">
-            </div>
+    <img src="images/tshirt.jpg" alt="Custom T-Shirt Printing">
+
+    <button class="zoom-btn" onclick="zoomImage(this)">
+        ⤢ ZOOM
+    </button>
+</div>
 
             <div class="product-content">
 
@@ -999,8 +1075,46 @@ document.querySelectorAll(".details-btn").forEach(button => {
     });
 
 });
+// IMAGE ZOOM FUNCTION
+function zoomImage(button) {
+    const image = button.parentElement.querySelector("img");
+
+    const viewer = document.getElementById("imageZoom");
+    const zoomedImage = document.getElementById("zoomedImage");
+
+    zoomedImage.src = image.src;
+    zoomedImage.alt = image.alt;
+
+    viewer.classList.add("active");
+}
+
+// CLOSE IMAGE VIEWER
+function closeZoom() {
+    document.getElementById("imageZoom").classList.remove("active");
+}
+
+// CLOSE WHEN CLICKING OUTSIDE IMAGE
+document.getElementById("imageZoom").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeZoom();
+    }
+});
+
+// CLOSE USING ESCAPE KEY
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeZoom();
+    }
+});
+    
 
 </script>
+    <!-- IMAGE ZOOM POPUP -->
+
+<div class="image-zoom" id="imageZoom">
+    <button class="zoom-close" onclick="closeZoom()">×</button>
+    <img id="zoomedImage" src="" alt="Zoomed product image">
+</div>
 
 </body>
 </html>
