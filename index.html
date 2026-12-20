@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#090909">
 
 <title>B3F PRINTS | Creative Printing Studio</title>
-<meta name="description" content="B3F Prints - Customized photo prints, fridge magnets, chocolate wrappers and custom printing.">
+<meta name="description" content="B3F Prints - Customized photo prints, fridge magnets, chocolate wrappers, personalised stickers, calendars, and creative custom printing services.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -259,54 +259,78 @@ nav a:hover {
     margin-top: 10px;
 }
 
-/* VERTICAL PRODUCTS */
+/* RESPONSIVE 2-COLUMN PRODUCT GRID */
 
 .product-list {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
 }
 
 .product {
-    display: grid;
-    grid-template-columns: 300px 1fr;
+    display: flex;
+    flex-direction: column;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 9px;
     overflow: hidden;
-    transition: .3s;
+    transition: border-color .3s, transform .3s;
+    height: 100%;
 }
 
 .product:hover {
     border-color: #606d32;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
 
 .product-image {
-    height: 100%;
-    min-height: 265px;
-    background: #202020;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #1d1d1d;
     overflow: hidden;
+    cursor: zoom-in;
 }
 
 .product-image img {
     width: 100%;
     height: 100%;
-    min-height: 265px;
     display: block;
     object-fit: cover;
-    transition: transform .5s;
+    transition: transform .5s ease;
 }
 
 .product:hover .product-image img {
     transform: scale(1.04);
 }
 
+.zoom-btn {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: rgba(0,0,0,0.85);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 2;
+    transition: .25s;
+}
+
+.zoom-btn:hover {
+    background: var(--accent);
+    color: #000;
+}
+
 .product-content {
-    padding: 27px 30px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    flex: 1;
 }
 
 .product-number {
@@ -317,24 +341,25 @@ nav a:hover {
 }
 
 .product-content h3 {
-    font-size: 24px;
-    margin: 13px 0 12px;
+    font-size: 21px;
+    margin: 10px 0 10px;
     font-weight: 800;
+    line-height: 1.25;
 }
 
 .product-content > p {
     color: #999;
     font-size: 13px;
-    line-height: 1.8;
-    max-width: 600px;
+    line-height: 1.75;
+    flex: 1;
 }
 
 .product-actions {
     display: flex;
-    gap: 13px;
+    gap: 10px;
     flex-wrap: wrap;
     align-items: center;
-    margin-top: 23px;
+    margin-top: 20px;
 }
 
 .details-btn {
@@ -343,9 +368,10 @@ nav a:hover {
     background: transparent;
     color: white;
     border-radius: 4px;
-    padding: 12px 17px;
+    padding: 11px 15px;
     font-size: 11px;
     font-weight: 700;
+    transition: .25s;
 }
 
 .details-btn:hover {
@@ -357,11 +383,11 @@ nav a:hover {
     background: var(--accent);
     color: #111;
     border-radius: 4px;
-    padding: 13px 18px;
+    padding: 12px 16px;
     font-size: 11px;
     font-weight: 800;
     display: inline-block;
-    transition: .3s;
+    transition: .25s;
 }
 
 .enquire-btn:hover {
@@ -373,8 +399,8 @@ nav a:hover {
 .product-details {
     display: none;
     border-top: 1px solid var(--border);
-    margin-top: 22px;
-    padding-top: 20px;
+    margin-top: 18px;
+    padding-top: 16px;
     animation: reveal .3s ease;
 }
 
@@ -394,23 +420,24 @@ nav a:hover {
 }
 
 .product-details h4 {
-    font-size: 13px;
-    margin-bottom: 10px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
     color: var(--accent);
 }
 
 .product-details p {
     font-size: 12px;
-    line-height: 1.9;
+    line-height: 1.8;
     color: #aaa;
 }
 
 .product-details ul {
     padding-left: 18px;
-    margin-top: 12px;
+    margin-top: 10px;
     color: #aaa;
     font-size: 12px;
-    line-height: 2;
+    line-height: 1.9;
 }
 
 /* NO RESULTS */
@@ -422,6 +449,7 @@ nav a:hover {
     color: #999;
     border: 1px dashed #444;
     border-radius: 8px;
+    margin-top: 20px;
 }
 
 .no-results h3 {
@@ -494,7 +522,7 @@ footer p {
     margin-top: 10px;
 }
 
-/* WHATSAPP */
+/* WHATSAPP FLOATING BUTTON */
 
 .whatsapp {
     position: fixed;
@@ -508,35 +536,15 @@ footer p {
     font-weight: 800;
     z-index: 200;
     box-shadow: 0 5px 25px #0008;
+    transition: transform .25s;
 }
 
-/* IMAGE ZOOM BUTTON */
-.product-image {
-    position: relative;
-    overflow: hidden;
-}
-
-.zoom-btn {
-    position: absolute;
-    right: 12px;
-    bottom: 12px;
-    background: rgba(0,0,0,0.85);
-    color: #c9ff38;
-    border: 1px solid #c9ff38;
-    padding: 9px 14px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    z-index: 2;
-}
-
-.zoom-btn:hover {
-    background: #c9ff38;
-    color: #000;
+.whatsapp:hover {
+    transform: translateY(-2px);
 }
 
 /* FULL SCREEN IMAGE VIEWER */
+
 .image-zoom {
     display: none;
     position: fixed;
@@ -568,12 +576,16 @@ footer p {
     border: none;
     font-size: 38px;
     cursor: pointer;
+    line-height: 1;
 }
-    
+
+.zoom-close:hover {
+    color: var(--accent);
+}
+
 /* MOBILE */
 
 @media(max-width: 750px) {
-
     header {
         padding: 12px 5%;
     }
@@ -612,30 +624,47 @@ footer p {
         font-size: 29px;
     }
 
-    .product {
-        grid-template-columns: 1fr;
-    }
-
-    .product-image {
-        height: 245px;
-        min-height: 245px;
-    }
-
-    .product-image img {
-        height: 245px;
-        min-height: 245px;
+    .product-list {
+        gap: 14px;
     }
 
     .product-content {
-        padding: 22px;
+        padding: 14px;
+    }
+
+    .product-number {
+        font-size: 9px;
+        letter-spacing: 2px;
     }
 
     .product-content h3 {
-        font-size: 21px;
+        font-size: 15px;
+        margin: 8px 0;
+    }
+
+    .product-content > p {
+        font-size: 11px;
+        line-height: 1.6;
     }
 
     .product-actions {
-        gap: 10px;
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .details-btn,
+    .enquire-btn {
+        width: 100%;
+        text-align: center;
+        padding: 9px 10px;
+        font-size: 10px;
+    }
+
+    .zoom-btn {
+        padding: 6px 8px;
+        font-size: 9px;
+        right: 8px;
+        bottom: 8px;
     }
 
     .about h2 {
@@ -645,10 +674,16 @@ footer p {
     .whatsapp {
         right: 13px;
         bottom: 15px;
+        padding: 12px 16px;
     }
 }
 
-@media(max-width: 370px) {
+/* Single column only on extremely narrow screens */
+@media(max-width: 380px) {
+    .product-list {
+        grid-template-columns: 1fr;
+    }
+
     .brand h2 {
         font-size: 13px;
     }
@@ -728,7 +763,7 @@ footer p {
             <input
                 type="search"
                 id="productSearch"
-                placeholder="Search products... e.g. photo, magnet, chocolate"
+                placeholder="Search products... e.g. photo, magnet, chocolate, stickers"
                 autocomplete="off"
                 aria-label="Search products"
             >
@@ -738,286 +773,9 @@ footer p {
         </div>
     </div>
 
-    <!-- VERTICAL PRODUCT LIST -->
+    <!-- DYNAMIC 2-COLUMN PRODUCT GRID (RENDERED BY script.js) -->
 
-    <div class="product-list" id="productList">
-
-        <!-- PRODUCT 01 -->
-
-        <article class="product" data-search="chocolate wrapper customized birthday gift celebration five star dairy milk chocolates personalized">
-
-            <div class="product-image">
-    <img src="images/choclate-wrapper.jpg" alt="Custom T-Shirt Printing">
-
-    <button class="zoom-btn" onclick="zoomImage(this)">
-        ⤢ ZOOM
-    </button>
-            </div>
-
-            <div class="product-content">
-
-                <div class="product-number">PRODUCT / 001</div>
-
-                <h3>Customized Chocolate Wrappers</h3>
-
-                <p>
-                    Make celebrations more memorable with personalized
-                    chocolate wrappers. Perfect for birthdays, anniversaries,
-                    return gifts and special occasions.
-                </p>
-
-                <div class="product-actions">
-                    <button class="details-btn" type="button" aria-expanded="false">
-                        VIEW DETAILS +
-                    </button>
-
-                    <a class="enquire-btn"
-                       href="https://wa.me/917672080881?text=Hi%20B3F,%20I%20am%20interested%20in%20customized%20chocolate%20wrappers."
-                       target="_blank" rel="noopener">
-                        ENQUIRE NOW ↗
-                    </a>
-                </div>
-
-                <div class="product-details">
-                    <h4>PERSONALIZED CHOCOLATE WRAPPERS</h4>
-                    <p>
-                        Give your favourite chocolates a personalized look.
-                        Customized designs can include names, photographs,
-                        birthday messages, anniversary wishes and creative themes.
-                    </p>
-                    <ul>
-                        <li>Birthday and anniversary designs</li>
-                        <li>Personalized names and photographs</li>
-                        <li>Special occasion gifting</li>
-                        <li>Different chocolate sizes and designs</li>
-                    </ul>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- PRODUCT 02 -->
-
-        <article class="product" data-search="photo fridge magnet personalized refrigerator memory polaroid photo gift picture">
-
-            <div class="product-image">
-    <img src="images/fridge-magnet.jpg" alt="Custom T-Shirt Printing">
-
-    <button class="zoom-btn" onclick="zoomImage(this)">
-        ⤢ ZOOM
-    </button>
-</div>
-
-            <div class="product-content">
-
-                <div class="product-number">PRODUCT / 002</div>
-
-                <h3>Personalized Photo Fridge Magnets</h3>
-
-                <p>
-                    Keep your favourite memories close to you.
-                    Transform your photographs into attractive
-                    magnetic photo prints for your refrigerator.
-                </p>
-
-                <div class="product-actions">
-                    <button class="details-btn" type="button" aria-expanded="false">
-                        VIEW DETAILS +
-                    </button>
-
-                    <a class="enquire-btn"
-                       href="https://wa.me/917672080881?text=Hi%20B3F,%20I%20am%20interested%20in%20photo%20fridge%20magnets."
-                       target="_blank" rel="noopener">
-                        ENQUIRE NOW ↗
-                    </a>
-                </div>
-
-                <div class="product-details">
-                    <h4>YOUR MEMORIES, NOW MAGNETIC</h4>
-                    <p>
-                        Personalize your fridge with photographs of friends,
-                        family, celebrations, travel memories and special moments.
-                    </p>
-                    <ul>
-                        <li>Personalized photo magnets</li>
-                        <li>Polaroid-style photo designs</li>
-                        <li>Memory and celebration gifts</li>
-                        <li>Multiple photo designs</li>
-                    </ul>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- PRODUCT 03 -->
-
-        <article class="product" data-search="photo prints photographs polaroid pictures glossy print memories collage photo printing">
-
-            <div class="product-image">
-    <img src="images/photo-prints.png" alt="Custom T-Shirt Printing">
-
-    <button class="zoom-btn" onclick="zoomImage(this)">
-        ⤢ ZOOM
-    </button>
-</div>
-
-            <div class="product-content">
-
-                <div class="product-number">PRODUCT / 003</div>
-
-                <h3>Photo Prints</h3>
-
-                <p>
-                    Turn digital photographs into physical memories.
-                    Choose creative photo prints for albums, gifts,
-                    personal collections and decorations.
-                </p>
-
-                <div class="product-actions">
-                    <button class="details-btn" type="button" aria-expanded="false">
-                        VIEW DETAILS +
-                    </button>
-
-                    <a class="enquire-btn"
-                       href="https://wa.me/917672080881?text=Hi%20B3F,%20I%20am%20interested%20in%20photo%20prints."
-                       target="_blank" rel="noopener">
-                        ENQUIRE NOW ↗
-                    </a>
-                </div>
-
-                <div class="product-details">
-                    <h4>PRINT YOUR FAVOURITE MOMENTS</h4>
-                    <p>
-                        Bring your photographs to life with different
-                        print formats. Create collections of memories
-                        for yourself or surprise someone special.
-                    </p>
-                    <ul>
-                        <li>Polaroid-style photo prints</li>
-                        <li>Standard photo prints</li>
-                        <li>Photo strips and collages</li>
-                        <li>Different sizes and layouts</li>
-                    </ul>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- PRODUCT 04 -->
-
-        <article class="product" data-search="custom tshirt printing t shirt print personalized design clothing cotton logo bulk printing">
-
-            <div class="product-image">
-    <img src="images/tshirt.jpg" alt="Custom T-Shirt Printing">
-
-    <button class="zoom-btn" onclick="zoomImage(this)">
-        ⤢ ZOOM
-    </button>
-</div>
-
-            <div class="product-content">
-
-                <div class="product-number">PRODUCT / 004</div>
-
-                <h3>Custom T-Shirt Printing</h3>
-
-                <p>
-                    Bring your designs to life with custom T-shirt printing.
-                    Ideal for personalized gifts, groups, events,
-                    business branding and special occasions.
-                </p>
-
-                <div class="product-actions">
-                    <button class="details-btn" type="button" aria-expanded="false">
-                        VIEW DETAILS +
-                    </button>
-
-                    <a class="enquire-btn"
-                       href="https://wa.me/917672080881?text=Hi%20B3F,%20I%20am%20interested%20in%20custom%20T-shirt%20printing."
-                       target="_blank" rel="noopener">
-                        ENQUIRE NOW ↗
-                    </a>
-                </div>
-
-                <div class="product-details">
-                    <h4>YOUR DESIGN. YOUR STYLE.</h4>
-                    <p>
-                        Customize T-shirts with logos, names, artwork
-                        and creative designs. Contact us to discuss
-                        your preferred fabric, design and quantity.
-                    </p>
-                    <ul>
-                        <li>Personalized T-shirt printing</li>
-                        <li>Custom logos and artwork</li>
-                        <li>Group and event orders</li>
-                        <li>Bulk printing enquiries</li>
-                    </ul>
-                </div>
-
-            </div>
-        </article>
-        <!-- PRODUCT 05 -->
-        
-        <article class="product" data-search="personalised stickers custom stickers brand logo product labels packaging stickers wall stickers vinyl decals business branding laptop bottle jars custom images artwork">
-
-    <div class="product-image">
-        <img src="images/personalised-stickers.jpg" alt="Personalised Multi-Surface Stickers">
-
-        <button class="zoom-btn" onclick="zoomImage(this)">
-            ⤢ ZOOM
-        </button>
-    </div>
-
-    <div class="product-content">
-
-        <div class="product-number">PRODUCT / 005</div>
-
-        <h3>Personalised Stickers</h3>
-
-        <p>
-            Turn your logos, images, artwork or creative ideas
-            into personalised stickers. Perfect for product
-            branding, packaging, business promotion and
-            decorating different smooth surfaces.
-        </p>
-
-        <div class="product-actions">
-            <button class="details-btn" type="button" aria-expanded="false">
-                VIEW DETAILS +
-            </button>
-
-            <a class="enquire-btn"
-               href="https://wa.me/917672080881?text=Hi%20B3F,%20I%20am%20interested%20in%20personalised%20stickers."
-               target="_blank" rel="noopener">
-                ENQUIRE NOW ↗
-            </a>
-        </div>
-
-        <div class="product-details">
-            <h4>YOUR DESIGN. YOUR STICKER. YOUR BRAND.</h4>
-
-            <p>
-                Create stickers using any logo, photograph,
-                text, illustration or custom artwork.
-                Personalise your products and give your brand
-                its own identity.
-            </p>
-
-            <ul>
-                <li>Custom brand logos and business stickers</li>
-                <li>Product labels and packaging stickers</li>
-                <li>Custom images, photographs and artwork</li>
-                <li>Wall, laptop, notebook and surface decals</li>
-                <li>Custom shapes, sizes and designs</li>
-                <li>Personalised names, quotes and lettering</li>
-            </ul>
-
-        </div>
-
-    </div>
-        </article>
-
-    </div>
+    <div class="product-list" id="productList"></div>
 
     <div class="no-results" id="noResults">
         <h3>No Products Found</h3>
@@ -1059,7 +817,7 @@ footer p {
     </p>
 
     <a class="hero-btn"
-       href="https://wa.me/917672080881?text=Hi%20B3F,%20I%20want%20to%20know%20more%20about%20your%20products."
+       href="https://wa.me/917672080881?text=Hi%20B3F%20Prints%2C%20I%20want%20to%20know%20more%20about%20your%20custom%20printing%20products."
        target="_blank" rel="noopener">
         START YOUR ENQUIRY ↗
     </a>
@@ -1076,106 +834,18 @@ footer p {
 <!-- WHATSAPP BUTTON -->
 
 <a class="whatsapp"
-   href="https://wa.me/917672080881?text=Hi%20B3F!"
+   href="https://wa.me/917672080881?text=Hi%20B3F%20Prints!"
    target="_blank" rel="noopener">
     WhatsApp ↗
 </a>
 
-<!-- JAVASCRIPT -->
+<!-- IMAGE ZOOM POPUP -->
 
-<script>
-
-// PRODUCT SEARCH
-
-const searchInput = document.getElementById("productSearch");
-const products = document.querySelectorAll(".product");
-const noResults = document.getElementById("noResults");
-
-searchInput.addEventListener("input", function() {
-
-    const searchValue = this.value.toLowerCase().trim();
-    let visibleCount = 0;
-
-    products.forEach(product => {
-
-        const searchableText =
-            (product.innerText + " " +
-            product.dataset.search).toLowerCase();
-
-        const match = searchableText.includes(searchValue);
-
-        product.style.display = match ? "grid" : "none";
-
-        if (match) {
-            visibleCount++;
-        }
-    });
-
-    noResults.style.display =
-        visibleCount === 0 ? "block" : "none";
-});
-
-// EXPANDABLE PRODUCT DETAILS
-
-document.querySelectorAll(".details-btn").forEach(button => {
-
-    button.addEventListener("click", function() {
-
-        const product = this.closest(".product");
-        const details = product.querySelector(".product-details");
-
-        const isOpen = details.classList.toggle("open");
-
-        this.innerText = isOpen
-            ? "HIDE DETAILS −"
-            : "VIEW DETAILS +";
-
-        this.setAttribute("aria-expanded", isOpen);
-
-    });
-
-});
-// IMAGE ZOOM FUNCTION
-function zoomImage(button) {
-    const image = button.parentElement.querySelector("img");
-
-    const viewer = document.getElementById("imageZoom");
-    const zoomedImage = document.getElementById("zoomedImage");
-
-    zoomedImage.src = image.src;
-    zoomedImage.alt = image.alt;
-
-    viewer.classList.add("active");
-}
-
-// CLOSE IMAGE VIEWER
-function closeZoom() {
-    document.getElementById("imageZoom").classList.remove("active");
-}
-
-// CLOSE WHEN CLICKING OUTSIDE IMAGE
-document.getElementById("imageZoom").addEventListener("click", function(event) {
-    if (event.target === this) {
-        closeZoom();
-    }
-});
-
-// CLOSE USING ESCAPE KEY
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        closeZoom();
-    }
-});
-    
-
-</script>
-    <!-- IMAGE ZOOM POPUP -->
-
-<div class="image-zoom" id="imageZoom">
-    <button class="zoom-close" onclick="closeZoom()">×</button>
+<div class="image-zoom" id="imageZoom" role="dialog" aria-modal="true" aria-label="Product Image Zoom">
+    <button class="zoom-close" id="zoomCloseBtn" type="button" aria-label="Close image preview">×</button>
     <img id="zoomedImage" src="" alt="Zoomed product image">
 </div>
 
+<script src="script.js" defer></script>
 </body>
 </html>
-    
