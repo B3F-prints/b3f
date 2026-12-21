@@ -453,7 +453,7 @@ const PRODUCTS = [
     },
     {
         id: "028",
-        name: "Custom Wall Posters (A4 / A3)",
+        name: "Custom Wall Posters (A4)",
         image: "images/wall-posters.jpg",
         referenceImage: "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=800&q=80",
         description: "Decorate bedrooms, study spaces, cafes, and offices with vibrant custom posters, quotes, and aesthetic art prints.",
@@ -466,8 +466,8 @@ const PRODUCTS = [
             "Ideal for room decor and gifting"
         ],
         keywords: "wall posters room decor aesthetic art print A3 A4 quotes"
-    },
-    {
+    }
+   /* {
         id: "029",
         name: "Certificates & Event ID Cards",
         image: "images/certificates-id-cards.jpg",
@@ -482,8 +482,8 @@ const PRODUCTS = [
             "Fast turnaround for bulk event orders"
         ],
         keywords: "certificates id cards event pass award participation school workshop"
-    },
-    {
+    },*/
+    /*{
         id: "030",
         name: "Discount Coupons & Loyalty Cards",
         image: "images/coupons-discount-cards.jpg",
@@ -498,7 +498,7 @@ const PRODUCTS = [
             "Full-colour double-sided printing"
         ],
         keywords: "discount coupons loyalty card gift voucher promo code referral business"
-    }
+    }*/
 ];
 
 /* Resolve image source (local path or reference link) */
